@@ -39,7 +39,8 @@ public class OneConfigCompat {
                 TexCull.LOGGER.info("[TexCull] Successfully registered with OneConfig!");
             }
         } catch (Throwable t) {
-            // OneConfig not installed - silently ignore
+            // OneConfig not installed or incompatible - skip integration
+            TexCull.LOGGER.info("[TexCull] OneConfig not found or incompatible - skipping OneConfig integration.");
         }
     }
 

@@ -27,11 +27,21 @@ public class TexCullMixinPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if (mixinClassName.endsWith("SodiumOptionsGUIMixin")) {
-            return FabricLoader.getInstance().isModLoaded("sodium");
+            boolean loaded = FabricLoader.getInstance().isModLoaded("sodium");
+            if (!loaded) {
+                org.apache.logging.log4j.LogManager.getLogger("TexCull")
+                        .info("[TexCull] Sodium not found - skipping SodiumOptionsGUIMixin.");
+            }
+            return loaded;
         }
         if (mixinClassName.endsWith("ArgentumOptionPagesMixin")
                 || mixinClassName.endsWith("GenericSectionSpriteTickerMixin")) {
-            return FabricLoader.getInstance().isModLoaded("argentum");
+            boolean loaded = FabricLoader.getInstance().isModLoaded("argentum");
+            if (!loaded && mixinClassName.endsWith("ArgentumOptionPagesMixin")) {
+                org.apache.logging.log4j.LogManager.getLogger("TexCull")
+                        .info("[TexCull] Argentum not found - skipping Argentum/Celeritas mixins. Distance culling will use the UV-tracker fallback.");
+            }
+            return loaded;
         }
         return true;
     }
