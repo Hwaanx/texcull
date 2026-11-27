@@ -51,6 +51,8 @@ JVM property overrides are also supported (e.g. `-Dtexcull.enabled=false`).
 
 Output JAR: `build/libs/texcull-<version>+mc1.8.9.jar`
 
+## DISCLAIMER: Made with Google's Antigravity AI
+
 ## License
 
 This project is licensed under [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/).
