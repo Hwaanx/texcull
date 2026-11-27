@@ -1,0 +1,19 @@
+{
+	"required": false,
+	"minVersion": "0.8",
+	"package": "dev.hwaan.texcull.mixin",
+	"compatibilityLevel": "JAVA_8",
+	"plugin": "dev.hwaan.texcull.mixin.TexCullMixinPlugin",
+	"mixins": [
+	],
+	"client": [
+		"SodiumOptionsGUIMixin",
+		"ArgentumOptionPagesMixin",
+		"GenericSectionSpriteTickerMixin"
+	],
+	"server": [
+	],
+	"injectors": {
+		"defaultRequire": 0
+	}
+}

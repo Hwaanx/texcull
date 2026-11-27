@@ -1,0 +1,24 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "dev.hwaan.texcull.mixin",
+	"compatibilityLevel": "JAVA_8",
+	"mixins": [
+	],
+	"client": [
+		"TitleScreenMixin",
+		"MinecraftClientMixin",
+		"TextureAtlasSpriteMixin",
+		"TextureAtlasSpriteUVTrackerMixin",
+		"CompiledChunkMixin",
+		"BlockRenderDispatcherMixin",
+		"LiquidRendererMixin",
+		"VideoOptionsScreenMixin",
+		"DebugOverlayMixin"
+	],
+	"server": [
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
